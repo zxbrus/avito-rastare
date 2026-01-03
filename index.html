@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Инструкция Avito | RA:STARE</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <style>
+        :root {
+            --bg: #000000;
+            --card: rgba(255, 255, 255, 0.12);
+            --accent: #FFFFFF;
+            --danger: #FF3B30;
+            --border: rgba(255, 255, 255, 0.3);
+        }
+
+        * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+        body {
+            font-family: -apple-system, "SF Pro Display", sans-serif;
+            background: var(--bg) url('assets/bg.jpg') no-repeat center center fixed;
+            background-size: cover;
+            color: #fff;
+            margin: 0;
+            padding: 0;
+            line-height: 1.5;
+        }
+
+        /* Затемнение для сочности */
+        body::before {
+            content: "";
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: radial-gradient(circle at 50% 0%, rgba(255,255,255,0.15) 0%, rgba(0,0,0,0.9) 75%);
+            z-index: -1;
+        }
+
+        .dynamic-island {
+            width: 210px;
+            height: 40px;
+            background: #000;
+            margin: 20px auto;
+            border-radius: 22px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1.5px solid var(--border);
+            position: sticky;
+            top: 20px;
+            z-index: 1000;
+            box-shadow: 0 15px 30px rgba(0,0,0,0.8);
+        }
+
+        .island-content { font-size: 11px; font-weight: 800; letter-spacing: 1px; }
+
+        .container {
+            max-width: 550px;
+            margin: 0 auto;
+            padding: 20px 16px 120px;
+        }
+
+        header { text-align: center; margin-bottom: 50px; }
+        .logo { 
+            max-width: 220px; 
+            filter: brightness(1.2);
+            mix-blend-mode: screen; /* Убирает черный фон если есть */
+        }
+
+        .card {
+            background: var(--card);
+            backdrop-filter: blur(40px) saturate(200%);
+            -webkit-backdrop-filter: blur(40px) saturate(200%);
+            border: 1px solid var(--border);
+            border-radius: 35px;
+            padding: 30px;
+            margin-bottom: 25px;
+            animation: slideUp 0.6s ease-out both;
+        }
+
+        .step-badge {
+            background: #fff;
+            color: #000;
+            padding: 6px 14px;
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: 900;
+            text-transform: uppercase;
+            margin-bottom: 20px;
+            display: inline-block;
+        }
+
+        h2 { font-size: 28px; font-weight: 800; margin: 0 0 10px; letter-spacing: -1px; }
+        p { font-size: 16px; color: rgba(255,255,255,0.9); margin: 0 0 20px; }
+
+        .copy-box {
+            background: #fff;
+            color: #000;
+            padding: 20px;
+            border-radius: 20px;
+            font-weight: 700;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+            margin: 20px 0;
+            transition: 0.2s;
+        }
+
+        .copy-box:active { transform: scale(0.96); }
+
+        .image-frame {
+            width: 100%;
+            border-radius: 25px;
+            border: 1px solid var(--border);
+            overflow: hidden;
+            margin-bottom: 20px;
+        }
+
+        .image-frame img { width: 100%; display: block; }
+
+        .list-info { padding: 0; list-style: none; }
+        .list-info li {
+            background: rgba(255,255,255,0.1);
+            border-radius: 20px;
+            padding: 18px;
+            margin-bottom: 12px;
+            display: flex;
+            gap: 15px;
+            align-items: center;
+            font-weight: 500;
+        }
+
+        .list-info i { width: 20px; text-align: center; color: #fff; }
+
+        .rating-card {
+            background: #fff;
+            color: #000;
+            border-radius: 30px;
+            padding: 30px;
+            text-align: center;
+        }
+
+        .stars { font-size: 32px; color: #000; margin: 10px 0; letter-spacing: 4px; }
+
+        .warning-footer {
+            background: rgba(255, 59, 48, 0.2);
+            border: 1px solid var(--danger);
+            border-radius: 25px;
+            padding: 20px;
+            text-align: center;
+            color: #ffbaba;
+            font-size: 13px;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+
+<div class="dynamic-island">
+    <div class="island-content">PROTOCOL ACTIVE</div>
+</div>
+
+<div class="container">
+    <header>
+        <img src="assets/logo.png" alt="Logo" class="logo">
+    </header>
+
+    <section class="card">
+        <span class="step-badge">Шаг 01</span>
+        <h2>Найдите товар</h2>
+        <p>Откройте Авито и вставьте этот текст в поиск (нажмите, чтобы скопировать):</p>
+        
+        <div class="copy-box" onclick="copy()">
+            <span id="targetText" style="font-size: 13px;">Свитер Supreme x Fox Racing белый, Михайловск</span>
+            <i class="fas fa-copy"></i>
+        </div>
+
+        <div class="image-frame">
+            <img src="assets/banner1.jpg" alt="Поиск">
+        </div>
+        <p style="font-size: 14px; opacity: 0.7;">* Найдите продавца, как на картинке выше.</p>
+    </section>
+
+    <section class="card">
+        <span class="step-badge">Шаг 02</span>
+        <h2>Создайте активность</h2>
+        <ul class="list-info">
+            <li><i class="fas fa-images"></i> Просмотрите ВСЕ фото (по 5 сек на каждое).</li>
+            <li><i class="fas fa-text-height"></i> Прочитайте описание до самого конца.</li>
+            <li><i class="fas fa-clock"></i> Проведите в объявлении минимум 3 минуты.</li>
+        </ul>
+    </section>
+
+    <section class="card">
+        <span class="step-badge">Шаг 03</span>
+        <h2>Напишите сообщение</h2>
+        <p>Нажмите «Написать» и спросите что угодно: «В наличии?» или «Как состояние?». <strong>Обязательно дождитесь ответа!</strong></p>
+    </section>
+
+    <section class="card">
+        <span class="step-badge">Шаг 04</span>
+        <h2>Оставьте отзыв</h2>
+        <p><strong>Через 5 часов</strong> после переписки зайдите в профиль продавца и оставьте отзыв:</p>
+        
+        <div class="image-frame">
+            <img src="assets/banner2.jpg" alt="Отзыв">
+        </div>
+
+        <div class="rating-card">
+            <div style="font-weight: 800; font-size: 18px;">«Сделка состоялась»</div>
+            <div class="stars">★★★★★</div>
+            <p style="color: #000; font-size: 14px; margin: 0;">Текст от 100 символов. Пишите своими словами, без нейросетей!</p>
+        </div>
+    </section>
+
+    <div class="warning-footer">
+        Внимание: Использование ChatGPT или копирование текста — БАН БЕЗ ВЫПЛАТЫ.
+    </div>
+</div>
+
+<script>
+    function copy() {
+        const text = document.getElementById('targetText').innerText;
+        navigator.clipboard.writeText(text);
+        alert('Текст скопирован!');
+    }
+</script>
+
+</body>
+</html>
